@@ -1,0 +1,54 @@
+# ========================================
+# .gitignore - Boutique Moderne
+# ========================================
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Fichiers temporaires
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dépendances (si vous utilisez npm/yarn plus tard)
+node_modules/
+bower_components/
+
+# Fichiers de build (pour projets futurs)
+dist/
+build/
+.cache/
+
+# Fichiers IDE et éditeurs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.code-workspace
+
+# Environnement
+.env
+.env.local
+.env.*.local
+
+# OS generated files
+.DS_Store?
+ehthumbs.db
+Icon?
+
+# Thumbnails
+._*
+
+# Fichiers de sauvegarde
+*.bak
+*.backup

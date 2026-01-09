@@ -1,0 +1,853 @@
+/* ================================================
+   STYLES PERSONNALISÉS POUR LA BOUTIQUE MODERNE
+   ================================================ */
+
+/* ========== VARIABLES CSS ========== */
+:root {
+    /* Couleurs principales */
+    --primary-color: #4f46e5;
+    --secondary-color: #9333ea;
+    --accent-color: #06b6d4;
+    
+    /* Couleurs neutres */
+    --dark-color: #1f2937;
+    --light-color: #f9fafb;
+    --white: #ffffff;
+    
+    /* Espacements */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    
+    /* Ombres */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    
+    /* Transitions */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* ========== RESET ET STYLES DE BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--dark-color);
+    overflow-x: hidden;
+}
+
+/* ========== TYPOGRAPHIE ========== */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 1s ease-out;
+}
+
+/* ========== EN-TÊTE / HEADER ========== */
+.header {
+    transition: var(--transition-normal);
+}
+
+/* Badge du panier */
+.cart-badge {
+    position: relative;
+    top: -5px;
+}
+
+/* Menu mobile */
+.mobile-menu {
+    animation: slideIn 0.3s ease-out;
+}
+
+/* ========== SECTION HERO ========== */
+.hero-section {
+    position: relative;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow: hidden;
+}
+
+/* Effet de fond animé */
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+.hero-btn {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ========== SECTION PRODUITS ========== */
+.products-section {
+    background: linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+}
+
+/* Grille de produits */
+.products-grid {
+    perspective: 1000px;
+}
+
+/* Carte produit */
+.product-card {
+    position: relative;
+    background: var(--white);
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+.product-card:hover {
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Image du produit avec effet zoom */
+.product-image-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image-wrapper img {
+    transition: transform var(--transition-slow);
+}
+
+.product-card:hover .product-image-wrapper img {
+    transform: scale(1.1);
+}
+
+/* Badge produit */
+.product-badge {
+    font-weight: bold;
+    box-shadow: var(--shadow-md);
+}
+
+/* Prix du produit */
+.product-price {
+    display: flex;
+    align-items: center;
+}
+
+/* Étoiles de notation */
+.product-rating {
+    font-size: 0.875rem;
+}
+
+/* Bouton d'achat */
+.buy-btn {
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.buy-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.buy-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* ========== SECTION À PROPOS ========== */
+.about-section {
+    position: relative;
+}
+
+.feature-item {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    background: var(--white);
+    transition: var(--transition-normal);
+}
+
+.feature-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+/* ========== SECTION CONTACT ========== */
+.contact-form {
+    transition: var(--transition-normal);
+}
+
+.contact-form:hover {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.contact-form input,
+.contact-form textarea {
+    transition: var(--transition-fast);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* ========== PIED DE PAGE / FOOTER ========== */
+.footer {
+    background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+}
+
+.social-links a {
+    transition: var(--transition-fast);
+    display: inline-block;
+}
+
+.social-links a:hover {
+    transform: translateY(-3px);
+}
+
+.newsletter-form input {
+    transition: var(--transition-fast);
+}
+
+.newsletter-form input:focus {
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.3);
+}
+
+/* ========== BOUTON RETOUR EN HAUT ========== */
+.back-to-top {
+    z-index: 100;
+    transition: var(--transition-normal);
+    cursor: pointer;
+}
+
+.back-to-top:hover {
+    box-shadow: 0 8px 16px rgba(79, 70, 229, 0.3);
+}
+
+/* ========== MEDIA QUERIES - RESPONSIVE DESIGN ========== */
+
+/* ===== TABLETTES (768px et moins) ===== */
+@media (max-width: 768px) {
+    /* Réduire la taille des titres */
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.75rem;
+    }
+    
+    /* Ajuster les espacements */
+    .hero-section {
+        padding: 3rem 0;
+    }
+    
+    .products-section,
+    .about-section,
+    .contact-section {
+        padding: 3rem 0;
+    }
+    
+    /* Cartes produits en 2 colonnes sur tablette */
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+    
+    /* Ajuster le footer */
+    .footer {
+        padding: 2rem 0;
+    }
+    
+    /* Bouton retour en haut plus petit */
+    .back-to-top {
+        bottom: 1rem;
+        right: 1rem;
+        padding: 0.75rem;
+    }
+}
+
+/* ===== MOBILES (576px et moins) ===== */
+@media (max-width: 576px) {
+    /* Typographie encore plus petite */
+    html {
+        font-size: 14px;
+    }
+    
+    h1 {
+        font-size: 1.75rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    /* Hero section compacte */
+    .hero-section {
+        padding: 2rem 0;
+    }
+    
+    .hero-btn {
+        padding: 0.75rem 1.5rem;
+        font-size: 0.9rem;
+    }
+    
+    /* Cartes produits en 1 colonne sur mobile */
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    /* Images de produits plus petites */
+    .product-image-wrapper img {
+        height: 200px;
+    }
+    
+    /* Prix et évaluations plus compacts */
+    .product-price {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    /* Section à propos */
+    .about-section .grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .feature-item {
+        padding: 0.75rem;
+    }
+    
+    /* Formulaire de contact */
+    .contact-form {
+        padding: 1.5rem;
+    }
+    
+    /* Footer compact */
+    .footer .grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    /* Réduire les marges générales */
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+/* ===== TRÈS PETITS MOBILES (400px et moins) ===== */
+@media (max-width: 400px) {
+    /* Optimisation pour les très petits écrans */
+    html {
+        font-size: 13px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    h2 {
+        font-size: 1.25rem;
+    }
+    
+    /* Boutons plus compacts */
+    .buy-btn {
+        padding: 0.75rem;
+        font-size: 0.875rem;
+    }
+    
+    /* Badges produits plus petits */
+    .product-badge {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+    }
+    
+    /* Prix plus compact */
+    .product-price span:first-child {
+        font-size: 1.5rem;
+    }
+}
+
+/* ===== GRANDS ÉCRANS (1200px et plus) ===== */
+@media (min-width: 1200px) {
+    /* Conteneur plus large sur grands écrans */
+    .container {
+        max-width: 1200px;
+    }
+    
+    /* Hero section plus imposante */
+    .hero-section h1 {
+        font-size: 4rem;
+    }
+    
+    .hero-section p {
+        font-size: 1.5rem;
+    }
+    
+    /* Produits en 4 colonnes */
+    .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+    }
+    
+    /* Images de produits plus grandes */
+    .product-image-wrapper img {
+        height: 280px;
+    }
+}
+
+/* ===== TRÈS GRANDS ÉCRANS (1600px et plus) ===== */
+@media (min-width: 1600px) {
+    .container {
+        max-width: 1400px;
+    }
+    
+    /* Augmenter la taille de base */
+    html {
+        font-size: 18px;
+    }
+}
+
+/* ========== STYLES POUR L'IMPRESSION ========== */
+@media print {
+    /* Cacher les éléments non nécessaires à l'impression */
+    .header,
+    .footer,
+    .back-to-top,
+    .buy-btn,
+    .contact-form {
+        display: none;
+    }
+    
+    /* Optimiser pour l'impression */
+    body {
+        font-size: 12pt;
+        line-height: 1.5;
+    }
+    
+    .product-card {
+        page-break-inside: avoid;
+    }
+}
+
+/* ========== ACCESSIBILITÉ ========== */
+
+/* Améliorer la visibilité du focus pour l'accessibilité */
+*:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Réduire les animations pour les utilisateurs qui préfèrent moins de mouvement */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ========== MODE SOMBRE (optionnel) ========== */
+@media (prefers-color-scheme: dark) {
+    /* Styles du mode sombre peuvent être ajoutés ici si souhaité */
+    /* Exemple:
+    body {
+        background-color: #1a1a1a;
+        color: #ffffff;
+    }
+    */
+}
+
+/* ========== STYLES UTILITAIRES ========== */
+
+/* Classes d'espacement */
+.mt-1 { margin-top: var(--spacing-xs); }
+.mt-2 { margin-top: var(--spacing-sm); }
+.mt-3 { margin-top: var(--spacing-md); }
+.mt-4 { margin-top: var(--spacing-lg); }
+
+.mb-1 { margin-bottom: var(--spacing-xs); }
+.mb-2 { margin-bottom: var(--spacing-sm); }
+.mb-3 { margin-bottom: var(--spacing-md); }
+.mb-4 { margin-bottom: var(--spacing-lg); }
+
+/* Classes de texte */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+/* Classes d'affichage */
+.hidden { display: none; }
+.block { display: block; }
+.flex { display: flex; }
+.grid { display: grid; }
+
+/* ========== SECTION STATISTIQUES ========== */
+.stats-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-item {
+    padding: 1rem;
+    transition: var(--transition-normal);
+}
+
+.stat-item:hover {
+    transform: translateY(-10px);
+}
+
+.counter {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* ========== SECTION TÉMOIGNAGES ========== */
+.testimonial-card {
+    border-top: 4px solid var(--primary-color);
+    position: relative;
+}
+
+.testimonial-card::before {
+    content: '"';
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    font-size: 80px;
+    color: var(--primary-color);
+    opacity: 0.2;
+    font-family: Georgia, serif;
+}
+
+.testimonial-card:hover {
+    box-shadow: 0 20px 40px rgba(79, 70, 229, 0.2);
+}
+
+/* ========== SECTION FAQ ========== */
+.faq-item {
+    transition: var(--transition-normal);
+}
+
+.faq-item:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.faq-question {
+    cursor: pointer;
+    user-select: none;
+}
+
+.faq-question i {
+    transition: transform var(--transition-fast);
+}
+
+.faq-answer {
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 500px;
+    }
+}
+
+/* ========== AMÉLIORATIONS ANIMATIONS ========== */
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animation de rotation infinie pour les icônes */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Effet de pulsation */
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    10%, 30% {
+        transform: scale(0.9);
+    }
+    20%, 40%, 50%, 60%, 70%, 80% {
+        transform: scale(1.1);
+    }
+}
+
+/* ========== AMÉLIORATIONS RESPONSIVE POUR NOUVELLES SECTIONS ========== */
+
+@media (max-width: 768px) {
+    /* Statistiques */
+    .stats-section .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+    
+    .stat-item {
+        padding: 1.5rem;
+    }
+    
+    .counter {
+        font-size: 2rem;
+    }
+    
+    /* Témoignages */
+    .testimonials-section .grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .testimonial-card {
+        padding: 1.5rem;
+    }
+    
+    /* FAQ */
+    .faq-question {
+        font-size: 0.95rem;
+        padding: 1rem;
+    }
+    
+    .faq-answer {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 576px) {
+    /* Statistiques en colonne unique sur très petits écrans */
+    .stats-section .grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .stat-item {
+        padding: 1rem;
+    }
+    
+    /* FAQ plus compact */
+    .faq-item {
+        margin-bottom: 0.75rem;
+    }
+}
+
+/* ========== EFFETS AVANCÉS HOVER ========== */
+
+/* Effet de survol sur les avatars des témoignages */
+.testimonial-card img {
+    transition: var(--transition-normal);
+}
+
+.testimonial-card:hover img {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 8px 16px rgba(79, 70, 229, 0.3);
+}
+
+/* Effet de brillance sur les boutons */
+.buy-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.buy-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+    );
+    transform: rotate(45deg);
+    transition: var(--transition-slow);
+}
+
+.buy-btn:hover::after {
+    animation: shine 1.5s infinite;
+}
+
+@keyframes shine {
+    0% {
+        left: -50%;
+    }
+    100% {
+        left: 150%;
+    }
+}
+
+/* ========== STYLES POUR BADGES AMÉLIORÉS ========== */
+.product-badge {
+    animation: bounceIn 0.6s ease-out;
+}
+
+/* ========== GRADIENT TEXT ========== */
+.gradient-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ========== LOADING STATES ========== */
+.skeleton {
+    background: linear-gradient(
+        90deg,
+        #f0f0f0 25%,
+        #e0e0e0 50%,
+        #f0f0f0 75%
+    );
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ========== SCROLLBAR PERSONNALISÉE ========== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #764ba2 0%, #667eea 100%);
+}
+
+/* ========== SELECTION DE TEXTE PERSONNALISÉE ========== */
+::selection {
+    background-color: rgba(79, 70, 229, 0.3);
+    color: var(--dark-color);
+}
+
+::-moz-selection {
+    background-color: rgba(79, 70, 229, 0.3);
+    color: var(--dark-color);
+}
+
+/* ========== FIN DU FICHIER CSS ========== */

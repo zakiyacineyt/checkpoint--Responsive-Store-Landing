@@ -1,0 +1,27 @@
+{
+  "name": "boutique-moderne",
+  "version": "1.0.0",
+  "description": "Page d'atterrissage responsive pour une boutique en ligne moderne",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve",
+    "dev": "npx live-server",
+    "preview": "npx serve -p 3000"
+  },
+  "keywords": [
+    "landing-page",
+    "e-commerce",
+    "responsive",
+    "tailwind",
+    "boutique",
+    "shop"
+  ],
+  "author": "Boutique Moderne Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/votre-username/boutique-moderne.git"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
